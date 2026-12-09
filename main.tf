@@ -13,5 +13,12 @@ data "aws_ec2_transit_gateway_vpn_attachment" "ec2_transit_gateway_vpn_attachmen
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
